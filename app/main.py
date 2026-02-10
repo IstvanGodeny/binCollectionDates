@@ -50,4 +50,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title=settings.APP_NAME, lifespan=lifespan)
 
+@app.get("/")
+@app.head("/")
+def root():
+    return {"Application": "Bin Collection Dates"}
+
 app.include_router(main_router, prefix="/api")
